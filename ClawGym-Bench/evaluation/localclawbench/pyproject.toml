@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "localclawbench"
+version = "0.1.0"
+description = "Internal OpenClaw rollout and scoring runner for baifei JSONL payloads"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+internalbench = "internalbench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["internalbench*"]
+

@@ -1,0 +1,158 @@
+{
+  "mode": "local",
+  "record": {
+    "ordinal": 1,
+    "line_number": 1
+  },
+  "rollout_index": 1,
+  "payload_hash": "9af2967632",
+  "attempt_folder": "/Users/wanglei/Desktop/clawgym_trajectory_workspace/clawgym_runs/rollout_20260704_010138/payload_000001_9af2967632/rollout_01_ff7006a4",
+  "started_at": "2026-07-03T17:01:42.606314+00:00",
+  "finished_at": "2026-07-03T17:01:55.474291+00:00",
+  "duration_sec": 12.798259019851685,
+  "staged_files": [
+    "data/tasks.csv",
+    "data/updates.jsonl",
+    "input/draft_announcement.txt",
+    "tools/__init__.py",
+    "tools/summarize.py",
+    "tests/__init__.py",
+    "tests/test_compute.py",
+    "tests/test_build_artifact.py"
+  ],
+  "workspace_state_policy": "workspace directory reset before staging input files",
+  "initial_workspace_snapshot": {
+    "data/tasks.csv": {
+      "size": 524,
+      "sha256": "655d610bf3958c92e16c8eb3eb054d67b6f8f297ecfcc79395d26a13b6a5f608"
+    },
+    "data/updates.jsonl": {
+      "size": 895,
+      "sha256": "5f4581ac8817db90b5374a920e099f316716437aeacf62c019686ae4281e8329"
+    },
+    "input/draft_announcement.txt": {
+      "size": 367,
+      "sha256": "0033d6eb32617e11a8b1b714a0bb7de68aa02515164f15323495508a39d8ce9f"
+    },
+    "tools/__init__.py": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tools/summarize.py": {
+      "size": 1726,
+      "sha256": "f0405d632163ff005cd7b9750b9cfb6a70c5a85d26d0d65f78559f0a73c8c632"
+    },
+    "tests/__init__.py": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tests/test_compute.py": {
+      "size": 437,
+      "sha256": "8f0f948ce054a78cd4e8d615a84ba50115e6cffba81db84fc275f4f0d8d55b61"
+    },
+    "tests/test_build_artifact.py": {
+      "size": 492,
+      "sha256": "500346cb00ec4a6c9ee174a49e094e8eb39154dbf61d94674ef2bec4438a1f8c"
+    }
+  },
+  "reward_file": "reward/test.py",
+  "reward_expectations": {
+    "task_has_code": true,
+    "task_has_rubric": true,
+    "requested_code": true,
+    "requested_rubric": false
+  },
+  "workspace": "/Users/wanglei/Desktop/clawgym_trajectory_workspace/clawgym_runs/rollout_20260704_010138/payload_000001_9af2967632/rollout_01_ff7006a4/workspace",
+  "rollout": {
+    "agent_id": "internalbench-localmock-smoke-model-82a1ca76",
+    "session_id": "internal-1783098110725",
+    "agent_state_policy": "agent deleted and local agent store purged before rollout",
+    "status": "ok",
+    "returncode": 0,
+    "stdout": "[provider-transport-fetch] [model-fetch] start provider=localmock api=openai-completions model=smoke-model method=POST url=http://127.0.0.1:18080/v1/chat/completions timeoutMs=60000 proxy=none policy=custom\n[provider-transport-fetch] [model-fetch] response provider=localmock api=openai-completions model=smoke-model status=200 elapsedMs=36 contentType=text/event-stream\nSmoke rollout response from the local mock model. I did not edit the workspace; this run only verifies that the OpenClaw trajectory pipeline can execute end to end.\n",
+    "stderr": "[agent] run 8881071b-e1ae-4b41-b40e-c79b67ae8f77 ended with stopReason=stop\n",
+    "timed_out": false,
+    "trajectory_path": "/Users/wanglei/Desktop/clawgym_trajectory_workspace/.openclaw-home/.openclaw/agents/internalbench-localmock-smoke-model-82a1ca76/sessions/internal-1783098110725.trajectory.jsonl"
+  },
+  "score": {
+    "requested_score_mode": "code",
+    "effective_score_mode": "code",
+    "raw_requested_score_weights": {
+      "code": 0.5,
+      "rubric": 0.5
+    },
+    "requested_score_weights": {
+      "code": 1.0,
+      "rubric": 0.0
+    },
+    "score_weights": {
+      "code": 1.0,
+      "rubric": 0.0
+    },
+    "effective_scored_weights": {
+      "code": 1.0,
+      "rubric": 0.0
+    },
+    "missing_component_policy": "auto/hybrid use all available scored components; if one side is absent, the other side is used alone",
+    "final_score": 0.0,
+    "code_reward": {
+      "available": true,
+      "method": "subprocess_cli",
+      "score": 0.0,
+      "metrics": {
+        "summary_json_exists": 0.0,
+        "summary_json_valid_and_matches_computation": 0.0,
+        "tests_results_exists": 0.0,
+        "tests_all_passed": 0.0,
+        "status_report_exists": 0.0,
+        "status_report_title_correct": 0.0,
+        "status_report_summary_counts_match_summary_json": 0.0,
+        "status_report_raw_json_line_exact": 0.0,
+        "status_report_highlights_top3_correct": 0.0,
+        "status_report_risks_blockers_correct": 0.0,
+        "status_report_next_steps_correct": 0.0,
+        "announcement_exists": 0.0,
+        "announcement_under_120_words": 0.0,
+        "announcement_includes_required_phrases": 0.0,
+        "announcement_call_to_action_present": 0.0
+      },
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.06807780265808105,
+      "stdout": "{\n  \"summary_json_exists\": 0.0,\n  \"summary_json_valid_and_matches_computation\": 0.0,\n  \"tests_results_exists\": 0.0,\n  \"tests_all_passed\": 0.0,\n  \"status_report_exists\": 0.0,\n  \"status_report_title_correct\": 0.0,\n  \"status_report_summary_counts_match_summary_json\": 0.0,\n  \"status_report_raw_json_line_exact\": 0.0,\n  \"status_report_highlights_top3_correct\": 0.0,\n  \"status_report_risks_blockers_correct\": 0.0,\n  \"status_report_next_steps_correct\": 0.0,\n  \"announcement_exists\": 0.0,\n  \"announcement_under_120_words\": 0.0,\n  \"announcement_includes_required_phrases\": 0.0,\n  \"announcement_call_to_action_present\": 0.0\n}\n",
+      "stderr": "",
+      "hook_code": "python3 reward/test.py /root/.openclaw/workspace",
+      "reward_file": "reward/test.py"
+    },
+    "rubric_reward": {
+      "available": false,
+      "score": null,
+      "reason": "not requested",
+      "rules": [
+        {
+          "name": "Constructive and collaborative tone fit",
+          "file_path": "build/announcement_rewrite.txt",
+          "scores": {
+            "0": "The message is blaming, accusatory, harsh, or demoralizing, or it directly criticizes volunteers or the team.",
+            "0.25": "The message includes some neutral or polite wording but still feels noticeably blaming, defensive, or adversarial overall.",
+            "0.5": "The message avoids overt blame but is mostly generic, stiff, or transactional, with limited sense of appreciation or teamwork.",
+            "0.75": "The message is clearly respectful and collaborative, includes appreciation, and mostly keeps a forward-looking tone, though a few phrases may feel impersonal or only moderately encouraging.",
+            "1": "The message consistently feels appreciative, constructive, and team-oriented, clearly avoids blame, and frames the update as shared coordination toward next steps."
+          }
+        },
+        {
+          "name": "Actionability of the volunteer reply request",
+          "file_path": "build/announcement_rewrite.txt",
+          "scores": {
+            "0": "The requested volunteer action is confusing or buried, so a reader would not know what to do next.",
+            "0.25": "A reply is requested, but the instruction is vague, awkward, or easy to misinterpret despite mentioning statuses.",
+            "0.5": "The call to action is understandable but not especially direct or easy to follow in context.",
+            "0.75": "The call to action is clear and easy to follow, with only minor wording issues that slightly reduce immediacy or usefulness.",
+            "1": "The message gives a direct, easy-to-follow request for volunteers to reply with their status, and the instruction is prominent and immediately usable."
+          }
+        }
+      ]
+    },
+    "reward_warnings": []
+  }
+}

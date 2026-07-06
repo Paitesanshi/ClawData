@@ -1,0 +1,23 @@
+{
+  "dataset": "/Users/wanglei/Desktop/clawgym_trajectory_workspace/ClawGym-Bench/data/benchmark_data.jsonl",
+  "mode": "local_openclaw_cli",
+  "rollouts": 1,
+  "requested_score_mode": "code",
+  "score_mode": "code",
+  "score_full_set": true,
+  "score_weights": {
+    "code": 0.5,
+    "rubric": 0.5
+  },
+  "log_style": "compact",
+  "pre_filter_selected_ordinals": [
+    1,
+    2,
+    3
+  ],
+  "selected_ordinals": [
+    1,
+    2,
+    3
+  ]
+}

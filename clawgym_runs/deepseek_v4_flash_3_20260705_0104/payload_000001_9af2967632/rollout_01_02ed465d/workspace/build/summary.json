@@ -1,0 +1,16 @@
+{
+  "by_assignee": {
+    "Eli": 2,
+    "Marco": 1,
+    "Nora": 1,
+    "Sam": 1,
+    "Tina": 2
+  },
+  "by_status": {
+    "blocked": 1,
+    "done": 2,
+    "in_progress": 2,
+    "todo": 2
+  },
+  "total_tasks": 7
+}

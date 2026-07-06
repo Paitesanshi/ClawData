@@ -1,0 +1,3 @@
+Thanks for all your work this week—every update moves us closer to making things right. We've still got tasks in progress and one blocker on the cleanup event. Let's coordinate on how to unstick it.
+
+Please reply with your current status so we can keep our board accurate: todo, in_progress, done, or blocked. Your input helps the whole team stay aligned. Thank you!

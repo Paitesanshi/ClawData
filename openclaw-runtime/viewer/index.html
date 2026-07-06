@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JSONL 查看器</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">J</span>
+          <div>
+            <h1>JSONL 查看器</h1>
+            <div id="sourceLabel" class="source-label">未载入</div>
+          </div>
+        </div>
+        <div class="actions">
+          <label class="file-button">
+            <input id="fileInput" type="file" accept=".jsonl,.json,application/json,application/x-ndjson">
+            选择文件
+          </label>
+          <button id="serverFileButton" type="button" hidden>打开服务文件</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar">
+          <div class="metrics">
+            <div>
+              <strong id="recordCount">0</strong>
+              <span>行</span>
+            </div>
+            <div>
+              <strong id="loadedSize">0 B</strong>
+              <span id="loadState">待机</span>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <input id="filterInput" type="search" placeholder="过滤行、模型、会话">
+          </div>
+
+          <div id="recordList" class="record-list" aria-label="JSONL records"></div>
+        </aside>
+
+        <section class="detail">
+          <div class="detail-header">
+            <div>
+              <div id="detailKicker" class="detail-kicker">JSONL</div>
+              <h2 id="detailTitle">选择一行</h2>
+              <p id="detailSubtitle"></p>
+            </div>
+            <div class="detail-actions">
+              <button id="copyChatMLButton" type="button" disabled>复制 ChatML</button>
+            </div>
+          </div>
+
+          <nav class="tabs" aria-label="detail views">
+            <button class="tab active" type="button" data-tab="chat">对话</button>
+            <button class="tab" type="button" data-tab="json">原始 JSON</button>
+            <button class="tab" type="button" data-tab="fields">字段</button>
+          </nav>
+
+          <div id="emptyState" class="empty-state">
+            <div>加载 JSONL 后在左侧选择样本</div>
+          </div>
+
+          <div id="chatPanel" class="panel active"></div>
+          <pre id="jsonPanel" class="panel raw-json"></pre>
+          <div id="fieldsPanel" class="panel fields-panel"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./core.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

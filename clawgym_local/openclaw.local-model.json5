@@ -1,0 +1,30 @@
+{
+  models: {
+    mode: "merge",
+    providers: {
+      localmock: {
+        baseUrl: "http://127.0.0.1:18080/v1",
+        apiKey: "dummy",
+        auth: "api-key",
+        api: "openai-completions",
+        timeoutSeconds: 60,
+        models: [
+          {
+            id: "smoke-model",
+            name: "Local Smoke Model",
+            api: "openai-completions",
+            contextWindow: 65536,
+            contextTokens: 49152,
+            maxTokens: 2048,
+            input: ["text"]
+          }
+        ]
+      }
+    }
+  },
+  agents: {
+    defaults: {
+      model: "localmock/smoke-model"
+    }
+  }
+}

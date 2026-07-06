@@ -1,0 +1,49 @@
+{
+  "created_at": "2026-07-03T16:58:18.100532+00:00",
+  "attempts": 1,
+  "scored_attempts": 1,
+  "mean_score": 0.0,
+  "entries": [
+    {
+      "record": {
+        "ordinal": 1,
+        "line_number": 1
+      },
+      "rollout_index": 1,
+      "payload_hash": "9af2967632",
+      "score": 0.0,
+      "overall_score": 0.0,
+      "code_score": 0.0,
+      "rubric_score": null,
+      "requested_score_mode": "code",
+      "effective_score_mode": "code",
+      "raw_requested_score_weights": {
+        "code": 0.5,
+        "rubric": 0.5
+      },
+      "requested_score_weights": {
+        "code": 1.0,
+        "rubric": 0.0
+      },
+      "score_weights": {
+        "code": 1.0,
+        "rubric": 0.0
+      },
+      "effective_scored_weights": {
+        "code": 1.0,
+        "rubric": 0.0
+      },
+      "reward_expectations": {
+        "task_has_code": true,
+        "task_has_rubric": true,
+        "requested_code": true,
+        "requested_rubric": false
+      },
+      "task_should_compute_code": true,
+      "task_should_compute_rubric": false,
+      "mode": "local",
+      "attempt_folder": "/Users/wanglei/Desktop/clawgym_trajectory_workspace/clawgym_runs/smoke_20260704_005803/payload_000001_9af2967632/rollout_01_8dd2867f",
+      "workspace": "/Users/wanglei/Desktop/clawgym_trajectory_workspace/clawgym_runs/smoke_20260704_005803/payload_000001_9af2967632/rollout_01_8dd2867f/workspace"
+    }
+  ]
+}

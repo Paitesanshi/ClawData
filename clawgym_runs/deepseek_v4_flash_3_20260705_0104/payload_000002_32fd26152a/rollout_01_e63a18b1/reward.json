@@ -1,0 +1,94 @@
+{
+  "requested_score_mode": "code",
+  "effective_score_mode": "code",
+  "raw_requested_score_weights": {
+    "code": 0.5,
+    "rubric": 0.5
+  },
+  "requested_score_weights": {
+    "code": 1.0,
+    "rubric": 0.0
+  },
+  "score_weights": {
+    "code": 1.0,
+    "rubric": 0.0
+  },
+  "effective_scored_weights": {
+    "code": 1.0,
+    "rubric": 0.0
+  },
+  "missing_component_policy": "auto/hybrid use all available scored components; if one side is absent, the other side is used alone",
+  "final_score": 0.6470588235294118,
+  "code_reward": {
+    "available": true,
+    "method": "subprocess_cli",
+    "score": 0.6470588235294118,
+    "metrics": {
+      "slot_stats_exists_and_columns": 1.0,
+      "slot_stats_counts_correct": 1.0,
+      "slot_stats_weighted_scores_correct": 1.0,
+      "slot_stats_sorted_correct": 1.0,
+      "meeting_invite_subject_preserved": 1.0,
+      "meeting_invite_includes_selected_slot": 1.0,
+      "meeting_invite_includes_location": 1.0,
+      "meeting_invite_mentions_purpose": 1.0,
+      "meeting_invite_rsvp_deadline": 1.0,
+      "meeting_invite_body_word_limit": 1.0,
+      "agenda_title_and_when_where_present": 0.0,
+      "agenda_agenda_section_and_required_items": 0.0,
+      "agenda_carry_over_items_format_and_content": 0.0,
+      "status_summary_paragraph_and_selected_slot": 0.0,
+      "status_summary_slots_list_correct": 0.0,
+      "status_summary_tie_break_rationale_included": 1.0,
+      "status_summary_carry_over_count_included": 0.0
+    },
+    "returncode": 0,
+    "timed_out": false,
+    "duration_sec": 0.0703589916229248,
+    "stdout": "{\"slot_stats_exists_and_columns\": 1.0, \"slot_stats_counts_correct\": 1.0, \"slot_stats_weighted_scores_correct\": 1.0, \"slot_stats_sorted_correct\": 1.0, \"meeting_invite_subject_preserved\": 1.0, \"meeting_invite_includes_selected_slot\": 1.0, \"meeting_invite_includes_location\": 1.0, \"meeting_invite_mentions_purpose\": 1.0, \"meeting_invite_rsvp_deadline\": 1.0, \"meeting_invite_body_word_limit\": 1.0, \"agenda_title_and_when_where_present\": 0.0, \"agenda_agenda_section_and_required_items\": 0.0, \"agenda_carry_over_items_format_and_content\": 0.0, \"status_summary_paragraph_and_selected_slot\": 0.0, \"status_summary_slots_list_correct\": 0.0, \"status_summary_tie_break_rationale_included\": 1.0, \"status_summary_carry_over_count_included\": 0.0}\n",
+    "stderr": "",
+    "hook_code": "python3 reward/test.py /root/.openclaw/workspace",
+    "reward_file": "reward/test.py"
+  },
+  "rubric_reward": {
+    "available": false,
+    "score": null,
+    "reason": "not requested",
+    "rules": [
+      {
+        "name": "Invite tone and concise usability",
+        "file_path": "output/meeting_invite.txt",
+        "scores": {
+          "0": "Body is not meaningfully rewritten from the draft or is confusing, abrupt, or inappropriate for volunteers; tone does not feel friendly or club-spirited.",
+          "0.25": "Some rewriting is evident, but the invite still reads awkwardly, overly generic, or hard to act on; friendly team-oriented tone is weak.",
+          "0.5": "Invite is understandable and reasonably concise, with a somewhat friendly tone, but it feels plain, stiff, or only loosely tailored to Holsted Tigers volunteers.",
+          "0.75": "Invite is clearly rewritten into a friendly, concise message that feels suitable for Holsted Tigers volunteers and makes the ask easy to grasp, with only minor awkwardness.",
+          "1": "Invite is a clear, natural rewrite of the draft with a warm Holsted Tigers–spirited tone, concise wording, and an easy-to-act-on message for volunteers."
+        }
+      },
+      {
+        "name": "Agenda additions are relevant and practical",
+        "file_path": "output/agenda_and_actions.md",
+        "scores": {
+          "0": "The extra agenda items beyond the required topics are irrelevant, repetitive, or not useful for a short pre-match volunteer coordination meeting.",
+          "0.25": "At least one added agenda item is weakly related, vague, or redundant, making the agenda only minimally useful as a meeting plan.",
+          "0.5": "Added agenda items are generally relevant but somewhat generic or overlapping, with limited practical value for running the meeting.",
+          "0.75": "Added agenda items fit the meeting context well and help make the agenda actionable, with only minor redundancy or vagueness.",
+          "1": "Added agenda items are clearly relevant to pre-match volunteer coordination, distinct from the required bullets, and make the agenda feel practical and well-prioritized for the meeting."
+        }
+      },
+      {
+        "name": "Status summary explanation quality",
+        "file_path": "output/status_summary.md",
+        "scores": {
+          "0": "Summary paragraph is misleading, incoherent, or does not actually explain how the slot was chosen.",
+          "0.25": "Summary mentions the outcome but gives a weak or confusing account of the process, leaving the rationale hard to follow.",
+          "0.5": "Summary gives a basic explanation of computing availability and selecting a slot, but it is formulaic, somewhat unclear, or omits helpful context.",
+          "0.75": "Summary gives a coherent, easy-to-follow explanation of the process and chosen slot, with only minor wording issues.",
+          "1": "Summary provides a concise, coherent explanation of the availability review and selected slot, accurately framing the decision in a way that is easy for the committee to understand."
+        }
+      }
+    ]
+  },
+  "reward_warnings": []
+}

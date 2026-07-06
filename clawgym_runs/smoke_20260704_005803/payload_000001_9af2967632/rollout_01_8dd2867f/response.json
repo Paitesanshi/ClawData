@@ -1,0 +1,11 @@
+{
+  "agent_id": "internalbench-localmock-smoke-model-62ceec47",
+  "session_id": "internal-1783097895296",
+  "agent_state_policy": "agent deleted and local agent store purged before rollout",
+  "status": "error",
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "GatewayCredentialsRequiredError: gateway agent requires credentials before opening a websocket\nFix: configure gateway.auth token/password, pair this device, or pass --token/--password.\nConfig: /Users/wanglei/Desktop/clawgym_trajectory_workspace/.openclaw-home/.openclaw/openclaw.json\n",
+  "timed_out": false,
+  "trajectory_path": null
+}

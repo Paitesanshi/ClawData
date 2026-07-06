@@ -1,0 +1,158 @@
+{
+  "mode": "local",
+  "record": {
+    "ordinal": 1,
+    "line_number": 1
+  },
+  "rollout_index": 1,
+  "payload_hash": "9af2967632",
+  "attempt_folder": "/Users/wanglei/Desktop/clawgym_trajectory_workspace/clawgym_runs/deepseek_v4_flash_3_20260705_0104/payload_000001_9af2967632/rollout_01_02ed465d",
+  "started_at": "2026-07-05T08:44:44.670137+00:00",
+  "finished_at": "2026-07-05T08:45:32.423328+00:00",
+  "duration_sec": 47.64709806442261,
+  "staged_files": [
+    "data/tasks.csv",
+    "data/updates.jsonl",
+    "input/draft_announcement.txt",
+    "tools/__init__.py",
+    "tools/summarize.py",
+    "tests/__init__.py",
+    "tests/test_compute.py",
+    "tests/test_build_artifact.py"
+  ],
+  "workspace_state_policy": "workspace directory reset before staging input files",
+  "initial_workspace_snapshot": {
+    "data/tasks.csv": {
+      "size": 524,
+      "sha256": "655d610bf3958c92e16c8eb3eb054d67b6f8f297ecfcc79395d26a13b6a5f608"
+    },
+    "data/updates.jsonl": {
+      "size": 895,
+      "sha256": "5f4581ac8817db90b5374a920e099f316716437aeacf62c019686ae4281e8329"
+    },
+    "input/draft_announcement.txt": {
+      "size": 367,
+      "sha256": "0033d6eb32617e11a8b1b714a0bb7de68aa02515164f15323495508a39d8ce9f"
+    },
+    "tools/__init__.py": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tools/summarize.py": {
+      "size": 1726,
+      "sha256": "f0405d632163ff005cd7b9750b9cfb6a70c5a85d26d0d65f78559f0a73c8c632"
+    },
+    "tests/__init__.py": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tests/test_compute.py": {
+      "size": 437,
+      "sha256": "8f0f948ce054a78cd4e8d615a84ba50115e6cffba81db84fc275f4f0d8d55b61"
+    },
+    "tests/test_build_artifact.py": {
+      "size": 492,
+      "sha256": "500346cb00ec4a6c9ee174a49e094e8eb39154dbf61d94674ef2bec4438a1f8c"
+    }
+  },
+  "reward_file": "reward/test.py",
+  "reward_expectations": {
+    "task_has_code": true,
+    "task_has_rubric": true,
+    "requested_code": true,
+    "requested_rubric": false
+  },
+  "workspace": "/Users/wanglei/Desktop/clawgym_trajectory_workspace/clawgym_runs/deepseek_v4_flash_3_20260705_0104/payload_000001_9af2967632/rollout_01_02ed465d/workspace",
+  "rollout": {
+    "agent_id": "internalbench-deepseek-deepseek-v4-flash-b09c4994",
+    "session_id": "internal-1783241092854",
+    "agent_state_policy": "agent deleted and local agent store purged before rollout",
+    "status": "ok",
+    "returncode": 0,
+    "stdout": "[provider-transport-fetch] [model-fetch] start provider=deepseek api=openai-completions model=deepseek-v4-flash method=POST url=https://api.deepseek.com/chat/completions timeoutMs=300000 proxy=none policy=custom\n[provider-transport-fetch] [model-fetch] response provider=deepseek api=openai-completions model=deepseek-v4-flash status=200 elapsedMs=590 contentType=text/event-stream; charset=utf-8\n[provider-transport-fetch] [model-fetch] start provider=deepseek api=openai-completions model=deepseek-v4-flash method=POST url=https://api.deepseek.com/chat/completions timeoutMs=300000 proxy=none policy=custom\n[provider-transport-fetch] [model-fetch] response provider=deepseek api=openai-completions model=deepseek-v4-flash status=200 elapsedMs=397 contentType=text/event-stream; charset=utf-8\n[provider-transport-fetch] [model-fetch] start provider=deepseek api=openai-completions model=deepseek-v4-flash method=POST url=https://api.deepseek.com/chat/completions timeoutMs=300000 proxy=none policy=custom\n[provider-transport-fetch] [model-fetch] response provider=deepseek api=openai-completions model=deepseek-v4-flash status=200 elapsedMs=365 contentType=text/event-stream; charset=utf-8\n[provider-transport-fetch] [model-fetch] start provider=deepseek api=openai-completions model=deepseek-v4-flash method=POST url=https://api.deepseek.com/chat/completions timeoutMs=300000 proxy=none policy=custom\n[provider-transport-fetch] [model-fetch] response provider=deepseek api=openai-completions model=deepseek-v4-flash status=200 elapsedMs=433 contentType=text/event-stream; charset=utf-8\n[provider-transport-fetch] [model-fetch] start provider=deepseek api=openai-completions model=deepseek-v4-flash method=POST url=https://api.deepseek.com/chat/completions timeoutMs=300000 proxy=none policy=custom\n[provider-transport-fetch] [model-fetch] response provider=deepseek api=openai-completions model=deepseek-v4-flash status=200 elapsedMs=390 contentType=text/event-stream; charset=utf-8\n[provider-transport-fetch] [model-fetch] start provider=deepseek api=openai-completions model=deepseek-v4-flash method=POST url=https://api.deepseek.com/chat/completions timeoutMs=300000 proxy=none policy=custom\n[provider-transport-fetch] [model-fetch] response provider=deepseek api=openai-completions model=deepseek-v4-flash status=200 elapsedMs=397 contentType=text/event-stream; charset=utf-8\n[provider-transport-fetch] [model-fetch] start provider=deepseek api=openai-completions model=deepseek-v4-flash method=POST url=https://api.deepseek.com/chat/completions timeoutMs=300000 proxy=none policy=custom\n[provider-transport-fetch] [model-fetch] response provider=deepseek api=openai-completions model=deepseek-v4-flash status=200 elapsedMs=516 contentType=text/event-stream; charset=utf-8\n[provider-transport-fetch] [model-fetch] start provider=deepseek api=openai-completions model=deepseek-v4-flash method=POST url=https://api.deepseek.com/chat/completions timeoutMs=300000 proxy=none policy=custom\n[provider-transport-fetch] [model-fetch] response provider=deepseek api=openai-completions model=deepseek-v4-flash status=200 elapsedMs=313 contentType=text/event-stream; charset=utf-8\n[provider-transport-fetch] [model-fetch] start provider=deepseek api=openai-completions model=deepseek-v4-flash method=POST url=https://api.deepseek.com/chat/completions timeoutMs=300000 proxy=none policy=custom\n[provider-transport-fetch] [model-fetch] response provider=deepseek api=openai-completions model=deepseek-v4-flash status=200 elapsedMs=461 contentType=text/event-stream; charset=utf-8\n[provider-transport-fetch] [model-fetch] start provider=deepseek api=openai-completions model=deepseek-v4-flash method=POST url=https://api.deepseek.com/chat/completions timeoutMs=300000 proxy=none policy=custom\n[provider-transport-fetch] [model-fetch] response provider=deepseek api=openai-completions model=deepseek-v4-flash status=200 elapsedMs=477 contentType=text/event-stream; charset=utf-8\n[provider-transport-fetch] [model-fetch] start provider=deepseek api=openai-completions model=deepseek-v4-flash method=POST url=https://api.deepseek.com/chat/completions timeoutMs=300000 proxy=none policy=custom\n[provider-transport-fetch] [model-fetch] response provider=deepseek api=openai-completions model=deepseek-v4-flash status=200 elapsedMs=724 contentType=text/event-stream; charset=utf-8\n[provider-transport-fetch] [model-fetch] start provider=deepseek api=openai-completions model=deepseek-v4-flash method=POST url=https://api.deepseek.com/chat/completions timeoutMs=300000 proxy=none policy=custom\n[provider-transport-fetch] [model-fetch] response provider=deepseek api=openai-completions model=deepseek-v4-flash status=200 elapsedMs=524 contentType=text/event-stream; charset=utf-8\nAll 2 tests pass. Here's the summary of everything completed:\n\n---\n\n### ✅ All 4 deliverables ready under `build/`\n\n| File | Status |\n|---|---|\n| **build/summary.json** | Generated by `tools/summarize.py` — 7 tasks broken down by status (2 todo, 2 in_progress, 2 done, 1 blocked) and by assignee |\n| **build/test_results.txt** | Full pytest output captured — **2/2 tests passed** |\n| **build/status_report.md** | Weekly status with summary from JSON, top 3 updates, 1 blocker ([5] cleanup volunteers — Nora), 2 in-progress next steps (Marco, Sam) |\n| **build/announcement_rewrite.txt** | 63-word rewrite — appreciative tone, includes *thank you* and *let's coordinate*, clear call to action asking for status replies |\n\n**Quick stats for the team:** 7 total tasks — 2 done, 2 in progress, 2 todo, 1 blocked. Nora's cleanup event blocker (venue insurance) is the one thing we need to rally around this week. The announcement lands the right collaborative tone vs. the original draft.\n",
+    "stderr": "[secrets] agent: gateway secrets.resolve unavailable (gateway secrets.resolve requires credentials before opening a websocket\nFix: configure gateway.auth token/password, pair this device, or pass --token/--password.\nConfig: /Users/wanglei/Desktop/clawgym_trajectory_workspace/.openclaw-home/.openclaw/openclaw.json); resolved command secrets locally.\n[agent] run 4c3cdb30-91c1-44e3-a8ee-13883958cb18 ended with stopReason=stop\n",
+    "timed_out": false,
+    "trajectory_path": "/Users/wanglei/Desktop/clawgym_trajectory_workspace/.openclaw-home/.openclaw/agents/internalbench-deepseek-deepseek-v4-flash-b09c4994/sessions/internal-1783241092854.trajectory.jsonl"
+  },
+  "score": {
+    "requested_score_mode": "code",
+    "effective_score_mode": "code",
+    "raw_requested_score_weights": {
+      "code": 0.5,
+      "rubric": 0.5
+    },
+    "requested_score_weights": {
+      "code": 1.0,
+      "rubric": 0.0
+    },
+    "score_weights": {
+      "code": 1.0,
+      "rubric": 0.0
+    },
+    "effective_scored_weights": {
+      "code": 1.0,
+      "rubric": 0.0
+    },
+    "missing_component_policy": "auto/hybrid use all available scored components; if one side is absent, the other side is used alone",
+    "final_score": 0.6,
+    "code_reward": {
+      "available": true,
+      "method": "subprocess_cli",
+      "score": 0.6,
+      "metrics": {
+        "summary_json_exists": 1.0,
+        "summary_json_valid_and_matches_computation": 1.0,
+        "tests_results_exists": 1.0,
+        "tests_all_passed": 1.0,
+        "status_report_exists": 1.0,
+        "status_report_title_correct": 0.0,
+        "status_report_summary_counts_match_summary_json": 0.0,
+        "status_report_raw_json_line_exact": 0.0,
+        "status_report_highlights_top3_correct": 0.0,
+        "status_report_risks_blockers_correct": 0.0,
+        "status_report_next_steps_correct": 0.0,
+        "announcement_exists": 1.0,
+        "announcement_under_120_words": 1.0,
+        "announcement_includes_required_phrases": 1.0,
+        "announcement_call_to_action_present": 1.0
+      },
+      "returncode": 0,
+      "timed_out": false,
+      "duration_sec": 0.10337615013122559,
+      "stdout": "{\n  \"summary_json_exists\": 1.0,\n  \"summary_json_valid_and_matches_computation\": 1.0,\n  \"tests_results_exists\": 1.0,\n  \"tests_all_passed\": 1.0,\n  \"status_report_exists\": 1.0,\n  \"status_report_title_correct\": 0.0,\n  \"status_report_summary_counts_match_summary_json\": 0.0,\n  \"status_report_raw_json_line_exact\": 0.0,\n  \"status_report_highlights_top3_correct\": 0.0,\n  \"status_report_risks_blockers_correct\": 0.0,\n  \"status_report_next_steps_correct\": 0.0,\n  \"announcement_exists\": 1.0,\n  \"announcement_under_120_words\": 1.0,\n  \"announcement_includes_required_phrases\": 1.0,\n  \"announcement_call_to_action_present\": 1.0\n}\n",
+      "stderr": "",
+      "hook_code": "python3 reward/test.py /root/.openclaw/workspace",
+      "reward_file": "reward/test.py"
+    },
+    "rubric_reward": {
+      "available": false,
+      "score": null,
+      "reason": "not requested",
+      "rules": [
+        {
+          "name": "Constructive and collaborative tone fit",
+          "file_path": "build/announcement_rewrite.txt",
+          "scores": {
+            "0": "The message is blaming, accusatory, harsh, or demoralizing, or it directly criticizes volunteers or the team.",
+            "0.25": "The message includes some neutral or polite wording but still feels noticeably blaming, defensive, or adversarial overall.",
+            "0.5": "The message avoids overt blame but is mostly generic, stiff, or transactional, with limited sense of appreciation or teamwork.",
+            "0.75": "The message is clearly respectful and collaborative, includes appreciation, and mostly keeps a forward-looking tone, though a few phrases may feel impersonal or only moderately encouraging.",
+            "1": "The message consistently feels appreciative, constructive, and team-oriented, clearly avoids blame, and frames the update as shared coordination toward next steps."
+          }
+        },
+        {
+          "name": "Actionability of the volunteer reply request",
+          "file_path": "build/announcement_rewrite.txt",
+          "scores": {
+            "0": "The requested volunteer action is confusing or buried, so a reader would not know what to do next.",
+            "0.25": "A reply is requested, but the instruction is vague, awkward, or easy to misinterpret despite mentioning statuses.",
+            "0.5": "The call to action is understandable but not especially direct or easy to follow in context.",
+            "0.75": "The call to action is clear and easy to follow, with only minor wording issues that slightly reduce immediacy or usefulness.",
+            "1": "The message gives a direct, easy-to-follow request for volunteers to reply with their status, and the instruction is prominent and immediately usable."
+          }
+        }
+      ]
+    },
+    "reward_warnings": []
+  }
+}

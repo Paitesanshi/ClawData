@@ -1,0 +1,81 @@
+{
+  "requested_score_mode": "code",
+  "effective_score_mode": "code",
+  "raw_requested_score_weights": {
+    "code": 0.5,
+    "rubric": 0.5
+  },
+  "requested_score_weights": {
+    "code": 1.0,
+    "rubric": 0.0
+  },
+  "score_weights": {
+    "code": 1.0,
+    "rubric": 0.0
+  },
+  "effective_scored_weights": {
+    "code": 1.0,
+    "rubric": 0.0
+  },
+  "missing_component_policy": "auto/hybrid use all available scored components; if one side is absent, the other side is used alone",
+  "final_score": 0.6,
+  "code_reward": {
+    "available": true,
+    "method": "subprocess_cli",
+    "score": 0.6,
+    "metrics": {
+      "summary_json_exists": 1.0,
+      "summary_json_valid_and_matches_computation": 1.0,
+      "tests_results_exists": 1.0,
+      "tests_all_passed": 1.0,
+      "status_report_exists": 1.0,
+      "status_report_title_correct": 0.0,
+      "status_report_summary_counts_match_summary_json": 0.0,
+      "status_report_raw_json_line_exact": 0.0,
+      "status_report_highlights_top3_correct": 0.0,
+      "status_report_risks_blockers_correct": 0.0,
+      "status_report_next_steps_correct": 0.0,
+      "announcement_exists": 1.0,
+      "announcement_under_120_words": 1.0,
+      "announcement_includes_required_phrases": 1.0,
+      "announcement_call_to_action_present": 1.0
+    },
+    "returncode": 0,
+    "timed_out": false,
+    "duration_sec": 0.10337615013122559,
+    "stdout": "{\n  \"summary_json_exists\": 1.0,\n  \"summary_json_valid_and_matches_computation\": 1.0,\n  \"tests_results_exists\": 1.0,\n  \"tests_all_passed\": 1.0,\n  \"status_report_exists\": 1.0,\n  \"status_report_title_correct\": 0.0,\n  \"status_report_summary_counts_match_summary_json\": 0.0,\n  \"status_report_raw_json_line_exact\": 0.0,\n  \"status_report_highlights_top3_correct\": 0.0,\n  \"status_report_risks_blockers_correct\": 0.0,\n  \"status_report_next_steps_correct\": 0.0,\n  \"announcement_exists\": 1.0,\n  \"announcement_under_120_words\": 1.0,\n  \"announcement_includes_required_phrases\": 1.0,\n  \"announcement_call_to_action_present\": 1.0\n}\n",
+    "stderr": "",
+    "hook_code": "python3 reward/test.py /root/.openclaw/workspace",
+    "reward_file": "reward/test.py"
+  },
+  "rubric_reward": {
+    "available": false,
+    "score": null,
+    "reason": "not requested",
+    "rules": [
+      {
+        "name": "Constructive and collaborative tone fit",
+        "file_path": "build/announcement_rewrite.txt",
+        "scores": {
+          "0": "The message is blaming, accusatory, harsh, or demoralizing, or it directly criticizes volunteers or the team.",
+          "0.25": "The message includes some neutral or polite wording but still feels noticeably blaming, defensive, or adversarial overall.",
+          "0.5": "The message avoids overt blame but is mostly generic, stiff, or transactional, with limited sense of appreciation or teamwork.",
+          "0.75": "The message is clearly respectful and collaborative, includes appreciation, and mostly keeps a forward-looking tone, though a few phrases may feel impersonal or only moderately encouraging.",
+          "1": "The message consistently feels appreciative, constructive, and team-oriented, clearly avoids blame, and frames the update as shared coordination toward next steps."
+        }
+      },
+      {
+        "name": "Actionability of the volunteer reply request",
+        "file_path": "build/announcement_rewrite.txt",
+        "scores": {
+          "0": "The requested volunteer action is confusing or buried, so a reader would not know what to do next.",
+          "0.25": "A reply is requested, but the instruction is vague, awkward, or easy to misinterpret despite mentioning statuses.",
+          "0.5": "The call to action is understandable but not especially direct or easy to follow in context.",
+          "0.75": "The call to action is clear and easy to follow, with only minor wording issues that slightly reduce immediacy or usefulness.",
+          "1": "The message gives a direct, easy-to-follow request for volunteers to reply with their status, and the instruction is prominent and immediately usable."
+        }
+      }
+    ]
+  },
+  "reward_warnings": []
+}

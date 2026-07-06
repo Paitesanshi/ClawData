@@ -1,0 +1,57 @@
+{
+  "requested_score_mode": "code",
+  "effective_score_mode": "code",
+  "raw_requested_score_weights": {
+    "code": 0.5,
+    "rubric": 0.5
+  },
+  "requested_score_weights": {
+    "code": 1.0,
+    "rubric": 0.0
+  },
+  "score_weights": {
+    "code": 1.0,
+    "rubric": 0.0
+  },
+  "effective_scored_weights": {
+    "code": 1.0,
+    "rubric": 0.0
+  },
+  "missing_component_policy": "auto/hybrid use all available scored components; if one side is absent, the other side is used alone",
+  "final_score": 0.6923076923076923,
+  "code_reward": {
+    "available": true,
+    "method": "subprocess_cli",
+    "score": 0.6923076923076923,
+    "metrics": {
+      "reward": 0.6923076923076923,
+      "r1_exists_and_json": true,
+      "r1_has_keys": true,
+      "r1_summary_fields_match": true,
+      "r1_groups_lengths": true,
+      "r1_top_group_correct": false,
+      "r1_all_groups_contains_required_entries": false,
+      "r1_critical_instances_correct": false,
+      "r2_exists_and_json": true,
+      "r2_has_keys": true,
+      "r2_summary_fields_match": true,
+      "r2_groups_lengths": true,
+      "r2_top_group_correct": false,
+      "r2_all_groups_set_matches": true
+    },
+    "returncode": 0,
+    "timed_out": false,
+    "duration_sec": 0.07155299186706543,
+    "stdout": "{\"reward\": 0.6923076923076923, \"r1_exists_and_json\": true, \"r1_has_keys\": true, \"r1_summary_fields_match\": true, \"r1_groups_lengths\": true, \"r1_top_group_correct\": false, \"r1_all_groups_contains_required_entries\": false, \"r1_critical_instances_correct\": false, \"r2_exists_and_json\": true, \"r2_has_keys\": true, \"r2_summary_fields_match\": true, \"r2_groups_lengths\": true, \"r2_top_group_correct\": false, \"r2_all_groups_set_matches\": true}\n",
+    "stderr": "",
+    "hook_code": "python3 reward/test.py /root/.openclaw/workspace",
+    "reward_file": "reward/test.py"
+  },
+  "rubric_reward": {
+    "available": false,
+    "score": null,
+    "reason": "not requested",
+    "rules": []
+  },
+  "reward_warnings": []
+}

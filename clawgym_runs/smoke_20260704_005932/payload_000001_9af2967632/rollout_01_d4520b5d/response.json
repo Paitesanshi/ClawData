@@ -1,0 +1,11 @@
+{
+  "agent_id": "internalbench-localmock-smoke-model-65d8c0fe",
+  "session_id": "internal-1783097984903",
+  "agent_state_policy": "agent deleted and local agent store purged before rollout",
+  "status": "ok",
+  "returncode": 0,
+  "stdout": "[provider-transport-fetch] [model-fetch] start provider=localmock api=openai-completions model=smoke-model method=POST url=http://127.0.0.1:18080/v1/chat/completions timeoutMs=60000 proxy=none policy=custom\n[provider-transport-fetch] [model-fetch] response provider=localmock api=openai-completions model=smoke-model status=200 elapsedMs=39 contentType=text/event-stream\nSmoke rollout response from the local mock model. I did not edit the workspace; this run only verifies that the OpenClaw trajectory pipeline can execute end to end.\n",
+  "stderr": "[agent] run 79581d94-ce62-4fef-8581-d54e0e2c76fc ended with stopReason=stop\n",
+  "timed_out": false,
+  "trajectory_path": null
+}

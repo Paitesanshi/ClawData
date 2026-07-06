@@ -1,0 +1,28 @@
+{
+  "available": false,
+  "reason": "not requested",
+  "rules": [
+    {
+      "name": "Constructive and collaborative tone fit",
+      "file_path": "build/announcement_rewrite.txt",
+      "scores": {
+        "0": "The message is blaming, accusatory, harsh, or demoralizing, or it directly criticizes volunteers or the team.",
+        "0.25": "The message includes some neutral or polite wording but still feels noticeably blaming, defensive, or adversarial overall.",
+        "0.5": "The message avoids overt blame but is mostly generic, stiff, or transactional, with limited sense of appreciation or teamwork.",
+        "0.75": "The message is clearly respectful and collaborative, includes appreciation, and mostly keeps a forward-looking tone, though a few phrases may feel impersonal or only moderately encouraging.",
+        "1": "The message consistently feels appreciative, constructive, and team-oriented, clearly avoids blame, and frames the update as shared coordination toward next steps."
+      }
+    },
+    {
+      "name": "Actionability of the volunteer reply request",
+      "file_path": "build/announcement_rewrite.txt",
+      "scores": {
+        "0": "The requested volunteer action is confusing or buried, so a reader would not know what to do next.",
+        "0.25": "A reply is requested, but the instruction is vague, awkward, or easy to misinterpret despite mentioning statuses.",
+        "0.5": "The call to action is understandable but not especially direct or easy to follow in context.",
+        "0.75": "The call to action is clear and easy to follow, with only minor wording issues that slightly reduce immediacy or usefulness.",
+        "1": "The message gives a direct, easy-to-follow request for volunteers to reply with their status, and the instruction is prominent and immediately usable."
+      }
+    }
+  ]
+}

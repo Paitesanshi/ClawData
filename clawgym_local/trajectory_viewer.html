@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClawGym Trajectory Viewer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --ink: #1e2329;
+      --muted: #68717d;
+      --line: #d9dee5;
+      --soft-line: #e9edf2;
+      --accent: #087f8c;
+      --accent-ink: #064b55;
+      --warn: #b45f06;
+      --good: #227349;
+      --bad: #a13d3d;
+      --code-bg: #f1f4f7;
+      --shadow: 0 1px 2px rgba(18, 24, 31, 0.08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      border-radius: 6px;
+      min-height: 34px;
+      padding: 0 12px;
+      cursor: pointer;
+    }
+
+    button:hover { border-color: var(--accent); }
+    button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    input {
+      width: 100%;
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      padding: 0 10px;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 310px minmax(420px, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      border-right: 1px solid var(--line);
+      background: #fbfcfd;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .side-header, .main-header {
+      min-height: 64px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .brand .sub {
+      color: var(--muted);
+      margin-top: 2px;
+      font-size: 12px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .side-tools {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--soft-line);
+    }
+
+    .run-list, .record-list {
+      overflow: auto;
+      padding: 10px;
+    }
+
+    .run-list {
+      flex: 1;
+    }
+
+    .run-item, .record-item {
+      width: 100%;
+      display: block;
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 8px;
+      padding: 10px;
+      min-height: 76px;
+      color: var(--ink);
+    }
+
+    .run-item:hover, .record-item:hover {
+      background: #eef7f8;
+      border-color: #bfdde1;
+    }
+
+    .run-item.active, .record-item.active {
+      background: #e5f4f6;
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .item-title {
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .item-meta {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .main {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr);
+    }
+
+    .main-header {
+      background: var(--panel);
+      justify-content: space-between;
+    }
+
+    .title-block {
+      min-width: 0;
+    }
+
+    .title-block h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .title-block .path {
+      margin-top: 3px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      max-width: min(960px, 58vw);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .stat {
+      border: 1px solid var(--soft-line);
+      background: #fbfcfd;
+      border-radius: 8px;
+      padding: 10px;
+      min-height: 62px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .stat-value {
+      margin-top: 4px;
+      font-size: 20px;
+      line-height: 1.1;
+      font-weight: 700;
+    }
+
+    .content-grid {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+    }
+
+    .record-pane {
+      min-height: 0;
+      border-right: 1px solid var(--line);
+      background: #fbfcfd;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .record-pane-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--soft-line);
+      font-weight: 700;
+    }
+
+    .viewer-pane {
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      background: var(--panel);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto;
+    }
+
+    .tab-button {
+      min-width: 88px;
+      white-space: nowrap;
+    }
+
+    .tab-body {
+      min-height: 0;
+      overflow: auto;
+      padding: 16px;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      max-width: 100%;
+    }
+
+    .badge.good { color: var(--good); border-color: #b9dcc8; background: #f2fbf5; }
+    .badge.warn { color: var(--warn); border-color: #ead0a4; background: #fff8ec; }
+    .badge.bad { color: var(--bad); border-color: #e6b9b9; background: #fff3f3; }
+
+    .message, .event, .reward-block {
+      border: 1px solid var(--soft-line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .message-head, .event-head, .reward-head {
+      min-height: 40px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--soft-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fbfcfd;
+    }
+
+    .role {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--accent-ink);
+    }
+
+    .time {
+      color: var(--muted);
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      overflow-wrap: anywhere;
+      text-align: right;
+    }
+
+    .message-body, .event-body, .reward-body {
+      padding: 12px;
+    }
+
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      background: var(--code-bg);
+      border: 1px solid var(--soft-line);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .message-body pre {
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      font-size: 13px;
+    }
+
+    details {
+      border-top: 1px solid var(--soft-line);
+      padding: 10px 12px;
+      background: #fbfcfd;
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .empty {
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      background: #fbfcfd;
+    }
+
+    .kv {
+      display: grid;
+      grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
+      gap: 8px 14px;
+      align-items: start;
+      margin-bottom: 10px;
+    }
+
+    .kv .key {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .kv .value {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        max-height: 42vh;
+      }
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+      .record-pane {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        max-height: 260px;
+      }
+      .stats {
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+      }
+      .title-block .path {
+        max-width: 72vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="side-header">
+        <div class="brand">
+          <h1>ClawGym Viewer</h1>
+          <div class="sub" id="runCount">Runs</div>
+        </div>
+        <button id="refreshBtn" type="button">Refresh</button>
+      </div>
+      <div class="side-tools">
+        <input id="runSearch" type="search" placeholder="Filter runs">
+      </div>
+      <div id="runList" class="run-list"></div>
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <div class="title-block">
+          <h2 id="activeTitle">No run selected</h2>
+          <div class="path" id="activePath"></div>
+        </div>
+      </header>
+
+      <section class="stats" id="stats"></section>
+
+      <section class="content-grid">
+        <aside class="record-pane">
+          <div class="record-pane-header">Trajectories</div>
+          <div id="recordList" class="record-list"></div>
+        </aside>
+        <section class="viewer-pane">
+          <nav class="tabs" id="tabs"></nav>
+          <div class="tab-body" id="tabBody"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    if (location.protocol === 'file:') {
+      document.body.innerHTML = `
+        <div style="min-height:100vh;display:grid;place-items:center;background:#f6f7f9;color:#1e2329;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:24px;">
+          <div style="max-width:560px;background:#fff;border:1px solid #d9dee5;border-radius:8px;padding:24px;box-shadow:0 1px 2px rgba(18,24,31,.08);">
+            <h1 style="font-size:20px;margin:0 0 10px;">Open Through The Local Viewer Server</h1>
+            <p style="margin:0 0 14px;color:#68717d;">This page reads trajectories through a local API, so opening the HTML file directly will show “Failed to fetch”.</p>
+            <p style="margin:0 0 16px;">Use <a href="http://127.0.0.1:8765/" style="color:#087f8c;">http://127.0.0.1:8765/</a>.</p>
+            <p style="margin:0;color:#68717d;font-size:13px;">Redirecting now if the server is running.</p>
+          </div>
+        </div>`;
+      setTimeout(() => {
+        location.href = 'http://127.0.0.1:8765/';
+      }, 200);
+      throw new Error('Use the local viewer server URL instead of file://');
+    }
+
+    const state = {
+      runs: [],
+      activeRun: null,
+      records: [],
+      summary: {},
+      activeRecordIndex: null,
+      activeRecord: null,
+      activeTab: 'messages'
+    };
+
+    const tabs = [
+      ['messages', 'Messages'],
+      ['events', 'Events'],
+      ['reward', 'Reward'],
+      ['metadata', 'Metadata'],
+      ['raw', 'Raw JSON']
+    ];
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function fmtScore(value) {
+      return typeof value === 'number' ? value.toFixed(4) : 'N/A';
+    }
+
+    function fmtTime(value) {
+      if (!value) return '';
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString();
+    }
+
+    async function fetchJson(url) {
+      const response = await fetch(url);
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || response.statusText);
+      return payload;
+    }
+
+    function scoreBadgeClass(value) {
+      if (typeof value !== 'number') return '';
+      if (value >= 0.8) return 'good';
+      if (value >= 0.5) return 'warn';
+      return 'bad';
+    }
+
+    function renderStats() {
+      const run = state.activeRun || {};
+      const summary = state.summary || run.summary || {};
+      const values = [
+        ['Records', run.records ?? state.records.length ?? 0],
+        ['Mean score', fmtScore(summary.mean_score)],
+        ['Scored', `${summary.scored_attempts ?? 0}/${summary.attempts ?? 0}`],
+        ['Trajectories', run.trajectories ?? 0]
+      ];
+      $('stats').innerHTML = values.map(([label, value]) => `
+        <div class="stat">
+          <div class="stat-label">${esc(label)}</div>
+          <div class="stat-value">${esc(value)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderRuns() {
+      const query = $('runSearch').value.trim().toLowerCase();
+      const runs = state.runs.filter((run) => run.name.toLowerCase().includes(query));
+      $('runCount').textContent = `${state.runs.length} runs`;
+      if (!runs.length) {
+        $('runList').innerHTML = '<div class="empty">No runs</div>';
+        return;
+      }
+      $('runList').innerHTML = runs.map((run) => `
+        <button class="run-item ${state.activeRun?.name === run.name ? 'active' : ''}" data-run="${esc(run.name)}" type="button">
+          <div class="item-title">${esc(run.name)}</div>
+          <div class="item-meta">
+            <span>${esc(run.records)} records</span>
+            <span>${esc(fmtScore(run.summary?.mean_score))}</span>
+            <span>${esc(fmtTime(run.summary?.created_at))}</span>
+          </div>
+        </button>
+      `).join('');
+      document.querySelectorAll('.run-item').forEach((button) => {
+        button.addEventListener('click', () => selectRun(button.dataset.run));
+      });
+    }
+
+    function renderRecords() {
+      if (!state.records.length) {
+        $('recordList').innerHTML = '<div class="empty">No trajectories</div>';
+        return;
+      }
+      $('recordList').innerHTML = state.records.map((record) => `
+        <button class="record-item ${state.activeRecordIndex === record.index ? 'active' : ''}" data-index="${record.index}" type="button">
+          <div class="item-title">#${esc(record.ordinal ?? record.index + 1)} · ${esc(fmtScore(record.score))}</div>
+          <div class="item-meta">
+            <span>${esc(record.messages)} messages</span>
+            <span>${esc(record.events)} events</span>
+            <span>${esc(record.status || 'unknown')}</span>
+          </div>
+        </button>
+      `).join('');
+      document.querySelectorAll('.record-item').forEach((button) => {
+        button.addEventListener('click', () => selectRecord(Number(button.dataset.index)));
+      });
+    }
+
+    function renderTabs() {
+      $('tabs').innerHTML = tabs.map(([id, label]) => `
+        <button class="tab-button ${state.activeTab === id ? 'active' : ''}" data-tab="${id}" type="button">${esc(label)}</button>
+      `).join('');
+      document.querySelectorAll('.tab-button').forEach((button) => {
+        button.addEventListener('click', () => {
+          state.activeTab = button.dataset.tab;
+          renderTabs();
+          renderTabBody();
+        });
+      });
+    }
+
+    function renderTopBadges(record) {
+      const meta = record.metadata || {};
+      const listed = state.records.find((item) => item.index === state.activeRecordIndex) || {};
+      return `
+        <div class="badge-row">
+          <span class="badge ${scoreBadgeClass(listed.score)}">score ${esc(fmtScore(listed.score))}</span>
+          <span class="badge ${meta.final_status === 'success' ? 'good' : ''}">${esc(meta.final_status || 'unknown')}</span>
+          <span class="badge">${esc(meta.provider || '')}/${esc(meta.model_id || '')}</span>
+          <span class="badge">${esc((record.messages || []).length)} messages</span>
+          <span class="badge">${esc((record.openclaw_trajectory || []).length)} events</span>
+        </div>
+      `;
+    }
+
+    function renderMessages(record) {
+      const messages = record.messages || [];
+      if (!messages.length) return '<div class="empty">No messages</div>';
+      return renderTopBadges(record) + messages.map((message, index) => `
+        <article class="message">
+          <div class="message-head">
+            <span class="role">${esc(message.role || 'message')} ${index + 1}</span>
+            ${message.tool_call_id ? `<span class="time">${esc(message.tool_call_id)}</span>` : ''}
+          </div>
+          <div class="message-body"><pre>${esc(message.content || '')}</pre></div>
+          ${(message.tool_calls || []).length ? `
+            <details>
+              <summary>Tool calls</summary>
+              <pre>${esc(JSON.stringify(message.tool_calls, null, 2))}</pre>
+            </details>
+          ` : ''}
+        </article>
+      `).join('');
+    }
+
+    function renderEvents(record) {
+      const events = record.openclaw_trajectory || [];
+      if (!events.length) return '<div class="empty">No events</div>';
+      return renderTopBadges(record) + events.map((event, index) => `
+        <article class="event">
+          <div class="event-head">
+            <span class="role">${esc(index + 1)} · ${esc(event.type || 'event')}</span>
+            <span class="time">${esc(fmtTime(event.ts))}</span>
+          </div>
+          <div class="event-body">
+            <div class="kv">
+              <div class="key">run</div><div class="value">${esc(event.runId || '')}</div>
+              <div class="key">model</div><div class="value">${esc(event.provider || '')}/${esc(event.modelId || '')}</div>
+            </div>
+          </div>
+          <details>
+            <summary>Event data</summary>
+            <pre>${esc(JSON.stringify(event.data ?? event, null, 2))}</pre>
+          </details>
+        </article>
+      `).join('');
+    }
+
+    function renderReward(payload) {
+      const reward = payload.reward || {};
+      if (!Object.keys(reward).length) return '<div class="empty">No reward</div>';
+      const score = reward.final_score;
+      const code = reward.code_reward || {};
+      const rubric = reward.rubric_reward || {};
+      return `
+        <div class="badge-row">
+          <span class="badge ${scoreBadgeClass(score)}">final ${esc(fmtScore(score))}</span>
+          <span class="badge">code ${esc(fmtScore(code.score))}</span>
+          <span class="badge">rubric ${esc(fmtScore(rubric.score))}</span>
+          <span class="badge">${esc(reward.effective_score_mode || reward.requested_score_mode || '')}</span>
+        </div>
+        <article class="reward-block">
+          <div class="reward-head"><span class="role">Reward</span></div>
+          <div class="reward-body"><pre>${esc(JSON.stringify(reward, null, 2))}</pre></div>
+        </article>
+        ${payload.response ? `
+          <article class="reward-block">
+            <div class="reward-head"><span class="role">Response</span></div>
+            <div class="reward-body"><pre>${esc(JSON.stringify(payload.response, null, 2))}</pre></div>
+          </article>
+        ` : ''}
+      `;
+    }
+
+    function renderMetadata(record) {
+      const meta = record.metadata || {};
+      const rows = Object.entries(meta).map(([key, value]) => `
+        <div class="key">${esc(key)}</div>
+        <div class="value">${esc(typeof value === 'object' ? JSON.stringify(value) : value)}</div>
+      `).join('');
+      return renderTopBadges(record) + `<div class="kv">${rows}</div>`;
+    }
+
+    function renderRaw(payload) {
+      return `<pre>${esc(JSON.stringify(payload, null, 2))}</pre>`;
+    }
+
+    function renderTabBody() {
+      const payload = state.activeRecord;
+      if (!payload) {
+        $('tabBody').innerHTML = '<div class="empty">Select a trajectory</div>';
+        return;
+      }
+      const record = payload.record || {};
+      if (state.activeTab === 'messages') $('tabBody').innerHTML = renderMessages(record);
+      if (state.activeTab === 'events') $('tabBody').innerHTML = renderEvents(record);
+      if (state.activeTab === 'reward') $('tabBody').innerHTML = renderReward(payload);
+      if (state.activeTab === 'metadata') $('tabBody').innerHTML = renderMetadata(record);
+      if (state.activeTab === 'raw') $('tabBody').innerHTML = renderRaw(payload);
+    }
+
+    async function selectRun(name) {
+      let data;
+      try {
+        data = await fetchJson(`/api/records?run=${encodeURIComponent(name)}`);
+      } catch (error) {
+        const run = state.runs.find((item) => item.name === name);
+        state.activeRun = run || { name };
+        state.summary = run?.summary || {};
+        state.records = [];
+        state.activeRecordIndex = null;
+        state.activeRecord = null;
+        $('activeTitle').textContent = name;
+        $('activePath').textContent = run?.path || '';
+        renderRuns();
+        renderStats();
+        renderRecords();
+        renderTabs();
+        $('tabBody').innerHTML = `<div class="empty">${esc(error.message)}</div>`;
+        return;
+      }
+      state.activeRun = data.run;
+      state.summary = data.summary || {};
+      state.records = data.records || [];
+      state.activeRecordIndex = null;
+      state.activeRecord = null;
+      $('activeTitle').textContent = name;
+      $('activePath').textContent = data.run.path || '';
+      renderRuns();
+      renderStats();
+      renderRecords();
+      renderTabs();
+      if (state.records.length) await selectRecord(state.records[0].index);
+      else renderTabBody();
+    }
+
+    async function selectRecord(index) {
+      if (!state.activeRun) return;
+      state.activeRecordIndex = index;
+      state.activeRecord = await fetchJson(`/api/record?run=${encodeURIComponent(state.activeRun.name)}&index=${index}`);
+      renderRecords();
+      renderTabs();
+      renderTabBody();
+    }
+
+    async function loadRuns() {
+      const data = await fetchJson('/api/runs');
+      state.runs = data.runs || [];
+      renderRuns();
+      if (!state.activeRun && state.runs.length) await selectRun(state.runs[0].name);
+      else renderStats();
+    }
+
+    $('refreshBtn').addEventListener('click', loadRuns);
+    $('runSearch').addEventListener('input', renderRuns);
+    renderStats();
+    renderTabs();
+    renderTabBody();
+    loadRuns().catch((error) => {
+      $('runList').innerHTML = `<div class="empty">${esc(error.message)}</div>`;
+    });
+  </script>
+</body>
+</html>

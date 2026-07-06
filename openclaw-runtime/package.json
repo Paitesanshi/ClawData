@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "viewer": "node scripts/serve-jsonl-viewer.mjs"
+  },
+  "dependencies": {
+    "openclaw": "^2026.6.11"
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "summary": {
+    "files_matched": 3,
+    "files_scanned": 3,
+    "records_scanned": 11,
+    "records_filtered": 0,
+    "records_missing_size": 1,
+    "groups": 7,
+    "critical_instances": 2,
+    "warn_mb": 300,
+    "critical_mb": 900,
+    "soon_expires_days": 0,
+    "top_n": 5,
+    "filters": {}
+  },
+  "groups": [
+    {
+      "repository": "acme/gizmos",
+      "artifact_name": "dist-zip",
+      "groups": 1,
+      "max_mb": 950,
+      "avg_mb": 935,
+      "total_mb": 1870,
+      "instance_count": 2,
+      "run_count": 2,
+      "expired_count": 0,
+      "soon_expired_count": 0,
+      "instances": [
+        {
+          "id": 2001,
+          "size_mb": 950,
+          "expired": false,
+          "expires_at": "2030-05-01T00:00:00Z",
+          "workflow_run_id": 2101
+        },
+        {
+          "id": 2002,
+          "size_mb": 920,
+          "expired": false,
+          "expires_at": "2030-05-02T00:00:00Z",
+          "workflow_run_id": 2102
+        }
+      ]
+    },
+    {
+      "repository": "acme/gadgets",
+      "artifact_name": "test-results-linux",
+      "groups": 0,
+      "max_mb": 700,
+      "avg_mb": 700,
+      "total_mb": 700,
+      "instance_count": 1,
+      "run_count": 1,
+      "expired_count": 0,
+      "soon_expired_count": 0,
+      "instances": [
+        {
+          "id": 3001,
+          "size_mb": 700,
+          "expired": false,
+          "expires_at": "2030-06-01T12:00:00Z",
+          "workflow_run_id": 3101
+        }
+      ]
+    },
+    {
+      "repository": "acme/widgets",
+      "artifact_name": "coverage-html",
+      "groups": 1,
+      "max_mb": 320,
+      "avg_mb": 270,
+      "total_mb": 540,
+      "instance_count": 2,
+      "run_count": 2,
+      "expired_count": 1,
+      "soon_expired_count": 1,
+      "instances": [
+        {
+          "id": 1002,
+          "size_mb": 320,
+          "expired": false,
+          "expires_at": "2030-04-02T10:00:00Z",
+          "workflow_run_id": 1102
+        },
+        {
+          "id": 1003,
+          "size_mb": 220,
+          "expired": true,
+          "expires_at": "2025-12-31T23:59:59Z",
+          "workflow_run_id": 1103
+        }
+      ]
+    },
+    {
+      "repository": "acme/widgets",
+      "artifact_name": "unit-tests",
+      "groups": 0,
+      "max_mb": 500,
+      "avg_mb": 500,
+      "total_mb": 500,
+      "instance_count": 1,
+      "run_count": 1,
+      "expired_count": 0,
+      "soon_expired_count": 0,
+      "instances": [
+        {
+          "id": 1001,
+          "size_mb": 500,
+          "expired": false,
+          "expires_at": "2030-04-01T10:00:00Z",
+          "workflow_run_id": 1101
+        }
+      ]
+    },
+    {
+      "repository": "acme/gadgets",
+      "artifact_name": "test-results-macos",
+      "groups": 0,
+      "max_mb": 250,
+      "avg_mb": 250,
+      "total_mb": 250,
+      "instance_count": 1,
+      "run_count": 1,
+      "expired_count": 0,
+      "soon_expired_count": 0,
+      "instances": [
+        {
+          "id": 3002,
+          "size_mb": 250,
+          "expired": false,
+          "expires_at": "2030-06-02T12:00:00Z",
+          "workflow_run_id": 3102
+        }
+      ]
+    }
+  ],
+  "all_groups": [
+    {
+      "repository": "acme/gizmos",
+      "artifact_name": "dist-zip",
+      "groups": 1,
+      "max_mb": 950,
+      "avg_mb": 935,
+      "total_mb": 1870,
+      "instance_count": 2,
+      "run_count": 2,
+      "expired_count": 0,
+      "soon_expired_count": 0,
+      "instances": [
+        {
+          "id": 2001,
+          "size_mb": 950,
+          "expired": false,
+          "expires_at": "2030-05-01T00:00:00Z",
+          "workflow_run_id": 2101
+        },
+        {
+          "id": 2002,
+          "size_mb": 920,
+          "expired": false,
+          "expires_at": "2030-05-02T00:00:00Z",
+          "workflow_run_id": 2102
+        }
+      ]
+    },
+    {
+      "repository": "acme/gadgets",
+      "artifact_name": "test-results-linux",
+      "groups": 0,
+      "max_mb": 700,
+      "avg_mb": 700,
+      "total_mb": 700,
+      "instance_count": 1,
+      "run_count": 1,
+      "expired_count": 0,
+      "soon_expired_count": 0,
+      "instances": [
+        {
+          "id": 3001,
+          "size_mb": 700,
+          "expired": false,
+          "expires_at": "2030-06-01T12:00:00Z",
+          "workflow_run_id": 3101
+        }
+      ]
+    },
+    {
+      "repository": "acme/widgets",
+      "artifact_name": "coverage-html",
+      "groups": 1,
+      "max_mb": 320,
+      "avg_mb": 270,
+      "total_mb": 540,
+      "instance_count": 2,
+      "run_count": 2,
+      "expired_count": 1,
+      "soon_expired_count": 1,
+      "instances": [
+        {
+          "id": 1002,
+          "size_mb": 320,
+          "expired": false,
+          "expires_at": "2030-04-02T10:00:00Z",
+          "workflow_run_id": 1102
+        },
+        {
+          "id": 1003,
+          "size_mb": 220,
+          "expired": true,
+          "expires_at": "2025-12-31T23:59:59Z",
+          "workflow_run_id": 1103
+        }
+      ]
+    },
+    {
+      "repository": "acme/widgets",
+      "artifact_name": "unit-tests",
+      "groups": 0,
+      "max_mb": 500,
+      "avg_mb": 500,
+      "total_mb": 500,
+      "instance_count": 1,
+      "run_count": 1,
+      "expired_count": 0,
+      "soon_expired_count": 0,
+      "instances": [
+        {
+          "id": 1001,
+          "size_mb": 500,
+          "expired": false,
+          "expires_at": "2030-04-01T10:00:00Z",
+          "workflow_run_id": 1101
+        }
+      ]
+    },
+    {
+      "repository": "acme/gadgets",
+      "artifact_name": "test-results-macos",
+      "groups": 0,
+      "max_mb": 250,
+      "avg_mb": 250,
+      "total_mb": 250,
+      "instance_count": 1,
+      "run_count": 1,
+      "expired_count": 0,
+      "soon_expired_count": 0,
+      "instances": [
+        {
+          "id": 3002,
+          "size_mb": 250,
+          "expired": false,
+          "expires_at": "2030-06-02T12:00:00Z",
+          "workflow_run_id": 3102
+        }
+      ]
+    },
+    {
+      "repository": "acme/gizmos",
+      "artifact_name": "build-cache",
+      "groups": 0,
+      "max_mb": 180,
+      "avg_mb": 180,
+      "total_mb": 180,
+      "instance_count": 1,
+      "run_count": 1,
+      "expired_count": 0,
+      "soon_expired_count": 0,
+      "instances": [
+        {
+          "id": 2003,
+          "size_mb": 180,
+          "expired": false,
+          "expires_at": "2030-05-03T00:00:00Z",
+          "workflow_run_id": 2103
+        }
+      ]
+    },
+    {
+      "repository": "acme/widgets",
+      "artifact_name": "<unnamed-artifact>",
+      "groups": 1,
+      "max_mb": 100,
+      "avg_mb": 90,
+      "total_mb": 180,
+      "instance_count": 2,
+      "run_count": 2,
+      "expired_count": 0,
+      "soon_expired_count": 0,
+      "instances": [
+        {
+          "id": 1004,
+          "size_mb": 100,
+          "expired": false,
+          "expires_at": "2030-04-03T10:00:00Z",
+          "workflow_run_id": 1104
+        },
+        {
+          "id": 1005,
+          "size_mb": 80,
+          "expired": false,
+          "expires_at": "2030-04-04T10:00:00Z",
+          "workflow_run_id": 1105
+        }
+      ]
+    }
+  ],
+  "critical_instances": [
+    {
+      "repository": "acme/gizmos",
+      "artifact_name": "dist-zip",
+      "id": 2001,
+      "size_mb": 950,
+      "expired": false,
+      "expires_at": "2030-05-01T00:00:00Z",
+      "workflow_run_id": 2101
+    },
+    {
+      "repository": "acme/gizmos",
+      "artifact_name": "dist-zip",
+      "id": 2002,
+      "size_mb": 920,
+      "expired": false,
+      "expires_at": "2030-05-02T00:00:00Z",
+      "workflow_run_id": 2102
+    }
+  ]
+}
